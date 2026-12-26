@@ -21,10 +21,16 @@ const SHORT={mai:'MAI Capital Management',thurman:'Thurman Arnold Project',svh:'
 const CATS=[['all','All'],['work','Work & Internships'],['research','Research'],['coding','Coding & Projects']];
 const GROUPS=[['Chinese American Student Association','Vice President','casa'],['Queer + Asian @ Yale','Treasurer','qa'],['Yale Computer Society','Events Director','ycs'],["Women's Leadership Initiative",'Social Chair','wli'],['Volunteer Income Tax Assistance','Coordinator','tax'],['New Haven Community Health Care Van','Volunteer','van'],['Yale Pathways to Science','Volunteer','pathways'],['HARVEST: Yale Sustainable Food','Orientation Leader','harvest']];
 const amp=x=>x.replace(/&/g,'&amp;');
-const card=p=>`<article class="card" id="p-${p.id}"><div class="pic">${p.img?`<img src="img/${p.img}.jpg" alt="" loading="lazy">`:'<p class="none">Photo to come</p>'}</div><div><h3>${amp(p.t)}</h3><p class="meta">${amp(p.m)}</p></div><div class="txt"><p>${p.d}</p>${p.l.length?`<div class="links">${p.l.map(([a,b])=>`<a class="act" href="${b}" target="_blank" rel="noopener">${a}</a>`).join('')}</div>`:''}</div></article>`;
+const card=p=>`<article class="card" id="p-${p.id}"><div class="pic">${p.img?`<img src="img/${p.img}.jpg" alt="" loading="lazy">`:''}</div><div><h3>${amp(p.t)}</h3><p class="meta">${amp(p.m)}</p></div><div class="txt"><p>${p.d}</p>${p.l.length?`<div class="links">${p.l.map(([a,b])=>`<a class="act" href="${b}" target="_blank" rel="noopener">${a}</a>`).join('')}</div>`:''}</div></article>`;
 let setCat=()=>{};
 function workList(filters,list){
   filters.innerHTML=CATS.map(([k,v])=>`<button class="act" data-k="${k}">${v.replace('&','&amp;')}</button>`).join('');
   setCat=k=>{list.innerHTML=PROJECTS.filter(p=>k==='all'||p.cat===k).map(card).join('');filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))};
   filters.onclick=e=>{const b=e.target.closest('button');if(b)setCat(b.dataset.k)};setCat('all');
 }
+
+// Me page, "Off the Clock". Add a book, star or photo by adding to its list.
+const LIKES={
+books:[{t:"On Earth We're Briefly Gorgeous",by:'Ocean Vuong',img:'book'}],
+stars:['blue','rose','cream','speckle','gold','teal','orange','gray','pink','char'],
+photos:[['p1','A city street corner with ornate balconies'],['p2','Birdhouses hung on a tree in front of a pink house'],['p4','A rocky coastline and bright sea',1],['p3','A trail through a green, rocky gorge'],['p5','Amanda outdoors by a hammock']]};
