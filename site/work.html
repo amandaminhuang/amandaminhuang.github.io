@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Work | Amanda Huang</title><link rel="icon" type="image/png" href="img/carabiner-icon.png"><meta name="description" content="Amanda Huang, first-gen Yale student studying Statistics &amp; Data Science and Computing, Culture &amp; Society. See what's in my bag: work, research and how to reach me."><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600&family=Newsreader:opsz@6..72&display=swap"><link rel="stylesheet" href="site.css"></head><body>
+<header class="top"><div class="w"><b><a href="index.html">Amanda Huang</a></b><a href="work.html" aria-current="page">Work</a><a href="me.html">Me</a><a href="./resume.pdf" target="_blank" rel="noopener">Resume</a><a href="index.html#hello">Contact</a></div></header>
+<main><section class="sec" id="work"><div class="w"><h1 class="big" style="margin-bottom:8px">Work</h1><p style="margin:0">A constantly-updating pile of things I've built, researched, and shipped.</p><div class="filters" id="filters"></div><div class="cards" id="list"></div></div></section><section class="sec" id="communities" style="padding-top:0"><div class="w"><h2>Communities</h2><ul class="rows" id="rows"></ul></div></section>
+</main>
+<footer><div class="w"><span>Made by and for © Amanda 2026</span></div></footer>
+<script src="data.js"></script><script>
+workList(document.getElementById('filters'),document.getElementById('list'));
+document.getElementById('rows').innerHTML=GROUPS.map(([a,b])=>`<li><span>${amp(a)}</span><i></i><span>${amp(b)}</span></li>`).join('');
+const start=document.getElementById(location.hash.slice(1));if(start)start.scrollIntoView();
+</script></body></html>
