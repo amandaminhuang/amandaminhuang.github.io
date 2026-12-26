@@ -29,8 +29,5 @@ function workList(filters,list){
   filters.onclick=e=>{const b=e.target.closest('button');if(b)setCat(b.dataset.k)};setCat('all');
 }
 
-// Me page, "Off the Clock". Add a book, star or photo by adding to its list.
-const LIKES={
-books:[{t:"On Earth We're Briefly Gorgeous",by:'Ocean Vuong',img:'book'}],
-stars:['blue','rose','cream','speckle','gold','teal','orange','gray','pink','char'],
-photos:[['p1','A city street corner with ornate balconies'],['p2','Birdhouses hung on a tree in front of a pink house'],['p4','A rocky coastline and bright sea',1],['p3','A trail through a green, rocky gorge'],['p5','Amanda outdoors by a hammock']]};
+// Me page photo belt: [file in img/, description, 1 if landscape]. Add a photo by adding to the list.
+const PHOTOS=[['p1','A city street corner with ornate balconies'],['p2','Birdhouses hung on a tree in front of a pink house'],['p4','A rocky coastline and bright sea',1],['p3','A trail through a green, rocky gorge'],['p5','Amanda outdoors by a hammock']];
