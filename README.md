@@ -13,7 +13,7 @@ Plain HTML, CSS and JavaScript. There is nothing to install or build.
 | Bag items: hover labels, position, size, tilt | `ITEMS` at the top of `site/bag.js` |
 | Keychain charms | `site/charms.js` (pictures are `site/img/charm-*.webp`; each group in `site/data.js` names its charm) |
 | Intro and contact text | `site/index.html` |
-| Me page: bio, group keychain and bag | `site/me.html` |
+| Me page: bio, bag and Off the Clock | `site/me.html` |
 | Front page link keychain | `LINK_CHARMS` in `site/charms.js` and the end of `site/index.html` |
 | Resume | Replace `site/resume.pdf`, and `site/img/resume.webp` (the preview phones show) |
 | Fonts and colors | `site/site.css` (font link is in `site/index.html`) |
